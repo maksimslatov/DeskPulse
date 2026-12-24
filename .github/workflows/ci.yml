@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile app
         run: clang -Os -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics panel.m -o MasaPanel
       - name: Compile tests

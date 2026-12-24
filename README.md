@@ -1,5 +1,7 @@
 # MasaPanel
 
+[![CI](https://github.com/maksimslatov/MasaPanel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maksimslatov/MasaPanel/actions/workflows/ci.yml)
+
 A tiny native macOS desktop panel and task manager, written in Objective-C with AppKit and no third-party dependencies.
 
 ![macOS](https://img.shields.io/badge/macOS-12%2B-black)
