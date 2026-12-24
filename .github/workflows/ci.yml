@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile app
+        run: clang -Os -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics panel.m -o MasaPanel
+      - name: Compile tests
+        run: clang -fobjc-arc -Wall -Wextra -framework Cocoa test.m -o test
+      - name: Run tests
+        run: ./test
