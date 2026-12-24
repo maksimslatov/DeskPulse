@@ -1,7 +1,7 @@
 #import <Cocoa/Cocoa.h>
 #import <dispatch/dispatch.h>
 
-static NSString *const MPLanguageKey = @"MasaPanelLanguage";
+static NSString *const MPLanguageKey = @"DeskPulseLanguage";
 
 static inline NSString *MPLanguage(void) {
     NSString *value = [[NSUserDefaults standardUserDefaults] stringForKey:MPLanguageKey];
@@ -33,7 +33,7 @@ static inline NSString *MPL(NSString *key) {
             @"menuEdit": @"Edit...",
             @"menuDone": @"Done",
             @"menuLanguage": @"Language",
-            @"menuQuit": @"Quit MasaPanel",
+            @"menuQuit": @"Quit DeskPulse",
             @"editHint": @"Drag to move · Right-click for Done",
         };
         turkish = @{
@@ -56,7 +56,7 @@ static inline NSString *MPL(NSString *key) {
             @"menuEdit": @"Düzenle...",
             @"menuDone": @"Bitir",
             @"menuLanguage": @"Dil",
-            @"menuQuit": @"MasaPanel’den Çık",
+            @"menuQuit": @"DeskPulse’tan Çık",
             @"editHint": @"Taşımak için sürükle · Bitirmek için sağ tık",
         };
     });

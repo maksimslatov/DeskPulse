@@ -1,6 +1,6 @@
-# MasaPanel
+# DeskPulse
 
-[![CI](https://github.com/maksimslatov/MasaPanel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maksimslatov/MasaPanel/actions/workflows/ci.yml)
+[![CI](https://github.com/maksimslatov/DeskPulse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maksimslatov/DeskPulse/actions/workflows/ci.yml)
 
 A tiny native macOS desktop panel and task manager, written in Objective-C with AppKit and no third-party dependencies.
 
@@ -27,11 +27,12 @@ A tiny native macOS desktop panel and task manager, written in Objective-C with 
 ## Build and install
 
 ```sh
-chmod +x build.sh
+git clone https://github.com/maksimslatov/DeskPulse.git
+cd DeskPulse
 ./build.sh
 ```
 
-The script builds the app, ad-hoc codesigns it and installs it to `~/Applications/MasaPanel.app`, then launches it. MasaPanel runs as a menu-bar-less accessory app, so it does not appear in the Dock or Cmd+Tab.
+The script builds the app, ad-hoc codesigns it and installs it to `~/Applications/DeskPulse.app`, then launches it. DeskPulse runs as a menu-bar-less accessory app, so it does not appear in the Dock or Cmd+Tab.
 
 To run a rebuild while the old copy is open, the build script quits the running instance first.
 
@@ -41,13 +42,13 @@ To run a rebuild while the old copy is open, the build script quits the running 
   - **Task Manager**: open the process list.
   - **Edit... / Done**: enter or leave edit mode.
   - **Language**: switch between English and Turkish.
-  - **Quit MasaPanel**: exit.
+  - **Quit DeskPulse**: exit.
 - In **Quit Apps**, check one or more rows and press **Quit Selected**. Protected rows cannot be checked. Selected macOS system processes trigger a confirmation alert.
 - The process list refreshes every 2 seconds. CPU values may briefly show `—` on the first sample.
 
 ### Safety limits
 
-MasaPanel only sends `SIGTERM` (or asks regular apps to terminate gracefully) and only for processes owned by the current user whose executable is under `/Applications`, `/System/Applications` or the user's home directory. It re-checks the process path, start time and memory before quitting to avoid PID reuse. Everything else is shown as **Protected**.
+DeskPulse only sends `SIGTERM` (or asks regular apps to terminate gracefully) and only for processes owned by the current user whose executable is under `/Applications`, `/System/Applications` or the user's home directory. It re-checks the process path, start time and memory before quitting to avoid PID reuse. Everything else is shown as **Protected**.
 
 ## Project layout
 
@@ -57,7 +58,7 @@ MasaPanel only sends `SIGTERM` (or asks regular apps to terminate gracefully) an
 | `manager.h` | Task Manager window, process sampling, safety checks and quit logic. |
 | `Localization.h` | English/Turkish strings and language selection. |
 | `test.m` | Smoke test for process collection, sorting and the close-app list. |
-| `build.sh` | Builds, signs and installs `~/Applications/MasaPanel.app`. |
+| `build.sh` | Builds, signs and installs `~/Applications/DeskPulse.app`. |
 | `.github/workflows/ci.yml` | Builds and runs the test suite on macOS. |
 
 ## Test

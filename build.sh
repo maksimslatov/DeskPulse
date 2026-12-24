@@ -2,8 +2,8 @@
 set -eu
 cd "$(dirname "$0")"
 
-app="$HOME/Applications/MasaPanel.app"
-pkill -x MasaPanel >/dev/null 2>&1 || true
+app="$HOME/Applications/DeskPulse.app"
+pkill -x DeskPulse >/dev/null 2>&1 || true
 mkdir -p "$app/Contents/MacOS"
 
 cat > "$app/Contents/Info.plist" <<'PLIST'
@@ -14,19 +14,19 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>MasaPanel</string>
+    <string>DeskPulse</string>
     <key>CFBundleExecutable</key>
-    <string>MasaPanel</string>
+    <string>DeskPulse</string>
     <key>CFBundleIdentifier</key>
-    <string>com.maksimslatov.MasaPanel</string>
+    <string>com.maksimslatov.DeskPulse</string>
     <key>CFBundleName</key>
-    <string>MasaPanel</string>
+    <string>DeskPulse</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.1.0</string>
+    <string>1.2.0</string>
     <key>CFBundleVersion</key>
-    <string>2</string>
+    <string>3</string>
     <key>LSMinimumSystemVersion</key>
     <string>12.0</string>
     <key>LSUIElement</key>
@@ -37,6 +37,6 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
-clang -Os -fobjc-arc -framework Cocoa -framework CoreGraphics panel.m -o "$app/Contents/MacOS/MasaPanel"
+clang -Os -fobjc-arc -framework Cocoa -framework CoreGraphics panel.m -o "$app/Contents/MacOS/DeskPulse"
 codesign --force -s - "$app"
 open "$app"

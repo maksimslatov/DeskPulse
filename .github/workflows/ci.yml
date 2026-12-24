@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Compile app
-        run: clang -Os -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics panel.m -o MasaPanel
+        run: clang -Os -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics panel.m -o DeskPulse
       - name: Compile tests
         run: clang -fobjc-arc -Wall -Wextra -framework Cocoa test.m -o test
       - name: Run tests

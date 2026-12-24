@@ -265,7 +265,7 @@ int main(void){
         [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
         NSRect screen=NSScreen.mainScreen.visibleFrame;
         NSWindow *w=[[NSWindow alloc] initWithContentRect:NSMakeRect(screen.origin.x+220,NSMaxY(screen)-380,338,158) styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:NO];
-        w.title=@"MasaPanel";
+        w.title=@"DeskPulse";
         w.opaque=NO; w.backgroundColor=NSColor.clearColor; w.hasShadow=NO;
         w.level=CGWindowLevelForKey(kCGDesktopIconWindowLevelKey)+1;
         w.collectionBehavior=NSWindowCollectionBehaviorCanJoinAllSpaces|NSWindowCollectionBehaviorStationary|NSWindowCollectionBehaviorIgnoresCycle;
